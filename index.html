@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102d35">
+  <meta name="description" content="Professional profile of Dr. Mohamed Ahmed Abobakr Abdelhady, Obstetrics and Gynecology Resident.">
+  <title>Dr. Mohamed Ahmed Abobakr Abdelhady | Obstetrics &amp; Gynecology</title>
+  <style>
+    :root {
+      --ink: #17343b;
+      --muted: #65777a;
+      --deep: #102d35;
+      --deep-2: #183d45;
+      --teal: #4d9c94;
+      --mint: #dcece7;
+      --paper: #f7f9f7;
+      --white: #fff;
+      --line: #e3ebe7;
+      --gold: #c9a96a;
+      --shadow: 0 18px 55px rgba(16,45,53,.09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif; line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 48px)); margin: auto; }
+    .nav-wrap { position: absolute; inset: 0 0 auto; z-index: 5; }
+    nav { height: 88px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; color: white; font-weight: 700; letter-spacing: .02em; }
+    .brand-mark {
+      width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.45);
+      border-radius: 12px; color: #bfe0d6; font-family: Georgia, serif; font-size: 23px;
+    }
+    .nav-links { display: flex; gap: 30px; color: rgba(255,255,255,.78); font-size: 13px; }
+    .nav-links a { transition: color .25s; }
+    .nav-links a:hover { color: white; }
+    .nav-cta { border: 1px solid rgba(255,255,255,.45); padding: 10px 17px; border-radius: 99px; color: white; font-size: 12px; transition: .25s; }
+    .nav-cta:hover { background: white; color: var(--deep); }
+    .hero {
+      min-height: 700px; position: relative; overflow: hidden; color: white;
+      background: radial-gradient(circle at 82% 38%, rgba(77,156,148,.25), transparent 27%),
+                  linear-gradient(120deg, #102d35 0%, #173b43 62%, #204b50 100%);
+      display: flex; align-items: center; padding: 130px 0 90px;
+    }
+    .hero:before, .hero:after { content:""; position:absolute; border:1px solid rgba(205,231,221,.12); border-radius:50%; pointer-events:none; }
+    .hero:before { width: 580px; height:580px; right:-115px; top:95px; }
+    .hero:after { width: 430px; height:430px; right:-40px; top:170px; }
+    .hero-grid { display:grid; grid-template-columns: 1.25fr .75fr; gap: 50px; align-items:center; position:relative; z-index:1; }
+    .eyebrow { color:#a9d1c5; text-transform:uppercase; letter-spacing:.2em; font-size:11px; font-weight:700; display:flex; align-items:center; gap:12px; }
+    .eyebrow:before { content:""; width:32px; height:1px; background:var(--gold); }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-weight:400; font-size: clamp(42px, 5.2vw, 66px); line-height:1.08; letter-spacing:-.035em; margin:22px 0 15px; max-width:700px; }
+    h1 span { color:#a8d2c6; }
+    .hero-role { font-size:17px; color:rgba(255,255,255,.77); margin:0 0 25px; letter-spacing:.02em; }
+    .hero-copy { max-width:610px; color:rgba(255,255,255,.7); font-size:14px; line-height:1.9; }
+    .hero-actions { display:flex; align-items:center; gap:15px; margin-top:34px; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 21px; border-radius:4px; font-size:12px; font-weight:700; letter-spacing:.04em; transition:transform .25s, background .25s; }
+    .btn:hover { transform:translateY(-3px); }
+    .btn-primary { background:#b8d9cd; color:#14343a; }
+    .btn-outline { border:1px solid rgba(255,255,255,.35); color:white; }
+    .hero-art { min-height:390px; display:grid; place-items:center; position:relative; }
+    .orbit { width:310px; height:310px; border:1px solid rgba(191,224,214,.35); border-radius:50%; display:grid; place-items:center; position:relative; animation: slowSpin 35s linear infinite; }
+    .orbit:before,.orbit:after { content:""; position:absolute; border:1px solid rgba(191,224,214,.2); border-radius:50%; }
+    .orbit:before { inset:24px; } .orbit:after { inset:51px; }
+    .medical-symbol { width:150px; height:150px; border-radius:50%; background:rgba(190,222,211,.1); border:1px solid rgba(190,222,211,.35); display:grid; place-items:center; color:#c5e2d8; animation: slowSpin 35s linear infinite reverse; }
+    .medical-symbol svg { width:72px; height:72px; }
+    .orbit-dot { position:absolute; width:9px; height:9px; background:var(--gold); border-radius:50%; box-shadow:0 0 20px rgba(201,169,106,.7); }
+    .dot-one { top:35px; left:70px; } .dot-two { bottom:45px; right:28px; width:6px;height:6px;background:#a8d2c6; }
+    .art-caption { position:absolute; bottom:10px; right:0; color:rgba(255,255,255,.55); font-size:10px; letter-spacing:.18em; text-transform:uppercase; }
+    .quick-info { background:white; box-shadow:var(--shadow); border-radius:8px; display:grid; grid-template-columns:repeat(3,1fr); padding:25px 15px; margin-top:-43px; position:relative; z-index:2; }
+    .quick-item { text-align:center; padding:3px 12px; border-right:1px solid var(--line); }
+    .quick-item:last-child { border:0; }
+    .quick-item strong { display:block; font-family:Georgia,serif; font-size:25px; font-weight:400; color:var(--deep); }
+    .quick-item span { display:block; color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.13em; margin-top:3px; }
+    section { padding:100px 0; }
+    .section-kicker { color:var(--teal); text-transform:uppercase; letter-spacing:.18em; font-size:10px; font-weight:800; margin-bottom:12px; }
+    h2 { font-family:Georgia,serif; font-size:clamp(32px,4vw,44px); font-weight:400; letter-spacing:-.025em; line-height:1.15; margin:0 0 18px; color:var(--deep); }
+    .section-intro { color:var(--muted); max-width:660px; font-size:14px; margin:0; }
+    .about-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:90px; align-items:start; }
+    .about-note { background:var(--mint); padding:32px; border-radius:5px; position:relative; overflow:hidden; }
+    .about-note:after { content:"+"; position:absolute; right:22px; bottom:-45px; font-family:Georgia,serif; font-size:150px; color:rgba(77,156,148,.13); }
+    .note-label { font-size:10px; text-transform:uppercase; letter-spacing:.16em; color:#4b817b; font-weight:800; }
+    .about-note p { font-family:Georgia,serif; font-size:23px; line-height:1.4; margin:17px 0 0; position:relative; z-index:1; }
+    .about-copy { color:#53686b; font-size:14px; line-height:2; }
+    .about-copy p { margin:0 0 15px; }
+    .detail-pills { display:flex; flex-wrap:wrap; gap:9px; margin-top:25px; }
+    .pill { background:white; border:1px solid var(--line); border-radius:99px; padding:8px 13px; color:#456166; font-size:11px; }
+    .experience { background:#f0f5f2; }
+    .section-heading { display:flex; justify-content:space-between; gap:30px; align-items:end; margin-bottom:48px; }
+    .timeline { max-width:900px; margin-left:8px; border-left:1px solid #c8d9d2; }
+    .job { position:relative; padding:0 0 38px 36px; }
+    .job:last-child { padding-bottom:0; }
+    .job:before { content:""; position:absolute; left:-6px; top:7px; width:11px; height:11px; background:var(--teal); border:3px solid #f0f5f2; border-radius:50%; box-shadow:0 0 0 1px var(--teal); }
+    .job-top { display:flex; justify-content:space-between; gap:20px; align-items:start; }
+    .job h3 { margin:0; color:var(--deep); font-size:17px; font-weight:700; }
+    .job-place { color:var(--teal); font-size:13px; font-weight:600; margin-top:3px; }
+    .job-date { white-space:nowrap; color:#7a8c8b; font-size:11px; letter-spacing:.04em; padding-top:5px; }
+    .job ul { margin:15px 0 0; padding-left:18px; color:#5e7172; font-size:13px; line-height:1.9; }
+    .job li { padding-left:4px; margin:3px 0; }
+    .skills-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:55px; margin-top:44px; }
+    .skill-card { border:1px solid var(--line); background:white; padding:30px; border-radius:5px; }
+    .skill-card h3 { margin:0 0 18px; font-size:15px; color:var(--deep); }
+    .skill-list { display:flex; flex-wrap:wrap; gap:9px; }
+    .skill-list span { background:#edf5f1; color:#416c68; padding:8px 11px; font-size:11px; border-radius:3px; }
+    .skill-card p { color:var(--muted); font-size:13px; line-height:1.9; margin:0; }
+    .credentials { background:var(--deep); color:white; }
+    .credentials h2 { color:white; }
+    .credentials .section-intro { color:rgba(255,255,255,.62); }
+    .credential-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; margin-top:45px; }
+    .credential-column h3 { color:#a8d2c6; text-transform:uppercase; letter-spacing:.16em; font-size:10px; margin:0 0 22px; }
+    .credential { padding:0 0 19px; margin-bottom:19px; border-bottom:1px solid rgba(255,255,255,.13); }
+    .credential:last-child { border:0; }
+    .credential strong { display:block; font-size:14px; font-weight:600; color:#fff; }
+    .credential span { display:block; color:rgba(255,255,255,.55); font-size:11px; margin-top:4px; }
+    .contact { padding:85px 0; }
+    .contact-panel { background:var(--mint); border-radius:7px; padding:50px 55px; display:flex; align-items:center; justify-content:space-between; gap:35px; }
+    .contact-panel h2 { margin-bottom:10px; }
+    .contact-panel p { color:#5e7777; font-size:13px; margin:0; }
+    .contact-links { display:flex; flex-direction:column; gap:13px; min-width:250px; }
+    .contact-link { display:flex; align-items:center; gap:12px; font-size:12px; color:#244a4c; }
+    .contact-icon { width:31px; height:31px; display:grid; place-items:center; background:rgba(255,255,255,.75); border-radius:50%; color:var(--teal); }
+    footer { background:#0c252c; color:rgba(255,255,255,.48); padding:25px 0; font-size:10px; letter-spacing:.06em; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    @keyframes slowSpin { to { transform:rotate(360deg); } }
+    @media (max-width:800px) {
+      .nav-links { display:none; }
+      .hero { min-height:auto; padding:145px 0 90px; }
+      .hero-grid { grid-template-columns:1fr; gap:20px; }
+      .hero-art { min-height:260px; }
+      .orbit { width:230px; height:230px; }
+      .medical-symbol { width:115px; height:115px; }
+      .art-caption { right:10%; bottom:0; }
+      .about-grid,.skills-grid,.credential-grid { grid-template-columns:1fr; gap:28px; }
+      .about-grid { gap:35px; }
+      section { padding:75px 0; }
+      .section-heading { display:block; }
+      .section-heading .section-intro { margin-top:12px; }
+      .contact-panel { padding:35px 28px; display:block; }
+      .contact-links { margin-top:28px; }
+    }
+    @media (max-width:520px) {
+      .container { width:min(100% - 34px,1120px); }
+      nav { height:72px; }
+      .brand { font-size:12px; }
+      .nav-cta { padding:8px 12px; font-size:10px; }
+      h1 { font-size:43px; }
+      .hero-role { font-size:15px; }
+      .quick-info { padding:18px 5px; }
+      .quick-item { padding:0 5px; }
+      .quick-item strong { font-size:20px; }
+      .quick-item span { font-size:8px; letter-spacing:.08em; }
+      .job-top { display:block; }
+      .job-date { display:block; }
+      .about-note { padding:25px; }
+      .about-note p { font-size:20px; }
+      .footer-inner { display:block; line-height:2; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; }
+      .reveal { opacity:1; transform:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container">
+      <a class="brand" href="#home" aria-label="Dr. Mohamed home">
+        <span class="brand-mark">M</span>
+        <span>DR. MOHAMED ABObAKR</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a><a href="#experience">Experience</a><a href="#expertise">Expertise</a><a href="#credentials">Credentials</a>
+      </div>
+      <a class="nav-cta" href="#contact">Get in touch&nbsp; ↗</a>
+    </nav>
+  </div>
+
+  <header class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <div class="eyebrow">Clinical profile · Cairo, Egypt</div>
+        <h1>Dr. Mohamed<br><span>Ahmed Abobakr</span><br>Abdelhady</h1>
+        <p class="hero-role">Obstetrics &amp; Gynecology Resident</p>
+        <p class="hero-copy">Egyptian Fellowship trainee with progressive clinical experience in obstetric and gynecological care across governmental, university, and military hospitals.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#experience">Explore experience <span>↘</span></a>
+          <a class="btn btn-outline" href="mailto:Drmohamedabobakr010@gmail.com">Contact the doctor <span>↗</span></a>
+        </div>
+      </div>
+      <div class="hero-art reveal" aria-hidden="true">
+        <div class="orbit">
+          <span class="orbit-dot dot-one"></span><span class="orbit-dot dot-two"></span>
+          <div class="medical-symbol">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M50 13V87M13 50H87" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+              <path d="M27 27C15 39 17 57 29 65C36 70 44 68 50 62C56 68 64 70 71 65C83 57 85 39 73 27" stroke="currentColor" stroke-width="2" opacity=".75"/>
+              <circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="1.5" opacity=".5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="art-caption">Care · Knowledge · Commitment</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="quick-info reveal">
+        <div class="quick-item"><strong>3rd Year</strong><span>Egyptian Fellowship</span></div>
+        <div class="quick-item"><strong>4+</strong><span>Clinical Settings</span></div>
+        <div class="quick-item"><strong>2021</strong><span>MBBCh Graduate</span></div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="reveal">
+          <div class="section-kicker">Professional profile</div>
+          <h2>Evidence-based care, grounded in clinical experience.</h2>
+          <div class="about-note">
+            <div class="note-label">Clinical focus</div>
+            <p>Supporting women through every stage of obstetric and gynecological care.</p>
+          </div>
+        </div>
+        <div class="about-copy reveal">
+          <p>Obstetrics and Gynecology Resident formally enrolled as a third-year Egyptian Fellowship trainee, with progressive clinical experience across governmental, university, and military hospitals.</p>
+          <p>Experienced in antenatal and postnatal care, labor ward management, obstetric emergencies, gynecological assessment, and operative assistance. Performs obstetric ultrasonography and CTG interpretation, and performs cesarean sections under the supervision of a specialist or consultant.</p>
+          <p>Committed to delivering safe, evidence-based care through effective multidisciplinary teamwork, clear communication, and continuous professional development.</p>
+          <div class="detail-pills">
+            <span class="pill">Antenatal &amp; postnatal care</span><span class="pill">Labor ward management</span>
+            <span class="pill">Obstetric ultrasound</span><span class="pill">CTG interpretation</span>
+            <span class="pill">Emergency assessment</span><span class="pill">Operative assistance</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience" id="experience">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="section-kicker">Career journey</div><h2>Professional experience</h2></div>
+          <p class="section-intro">Clinical roles across specialist, general, and military hospital settings, alongside foundational internship training.</p>
+        </div>
+        <div class="timeline">
+          <article class="job reveal">
+            <div class="job-top"><div><h3>Obstetrics &amp; Gynecology Resident</h3><div class="job-place">Al Zaitoun Specialized Hospital</div></div><div class="job-date">Nov 2026 — Present</div></div>
+            <ul>
+              <li>Assess and manage obstetric and gynecological patients in outpatient, inpatient, and emergency settings.</li>
+              <li>Provide antenatal and postnatal care, including follow-up of high-risk pregnancies.</li>
+              <li>Monitor labor, assess labor progress, and conduct normal vaginal deliveries.</li>
+              <li>Perform cesarean sections under specialist or consultant supervision.</li>
+              <li>Perform obstetric ultrasonography, assess fetal wellbeing, and interpret CTG tracings.</li>
+              <li>Assess and initially manage early pregnancy complications, ectopic pregnancy, postpartum hemorrhage, and other obstetric emergencies.</li>
+              <li>Participate in gynecological, gynecological oncology, and urogynecological operations and procedures.</li>
+            </ul>
+          </article>
+          <article class="job reveal">
+            <div class="job-top"><div><h3>Obstetrics &amp; Gynecology Resident</h3><div class="job-place">Al Suez Medical Complex</div></div><div class="job-date">Oct 2025 — Nov 2026</div></div>
+            <ul>
+              <li>Managed obstetric and gynecological patients, antenatal and postnatal care, labor ward activities, and emergencies.</li>
+              <li>Performed obstetric ultrasound and CTG interpretation; performed and assisted in cesarean sections under supervision.</li>
+              <li>Participated in gynecological procedures and followed postoperative and inpatient cases.</li>
+            </ul>
+          </article>
+          <article class="job reveal">
+            <div class="job-top"><div><h3>Obstetrics &amp; Gynecology Resident</h3><div class="job-place">Dar Al Salam General Hospital</div></div><div class="job-date">Jan 2024 — Oct 2025</div></div>
+            <ul><li>Participated in gynecological procedures and followed postoperative and inpatient cases.</li></ul>
+          </article>
+          <article class="job reveal">
+            <div class="job-top"><div><h3>Obstetrics &amp; Gynecology Resident</h3><div class="job-place">Al Maadi Military Hospital</div></div><div class="job-date">Dec 2023 — Jan 2024</div></div>
+            <ul><li>Participated in clinical assessment, labor ward activities, and obstetric and gynecological procedures.</li></ul>
+          </article>
+          <article class="job reveal">
+            <div class="job-top"><div><h3>General Practitioner</h3><div class="job-place">Egyptian Ministry of Health</div></div><div class="job-date">Apr 2023 — Nov 2023</div></div>
+            <ul>
+              <li>Conducted outpatient consultations, patient follow-up, women's health and family planning consultations.</li>
+              <li>Supervised vaccination activities and provided neonatal follow-up and breastfeeding counseling.</li>
+              <li>Assessed and initially managed emergencies, stabilized and referred acute cases, and participated in night shifts and public health campaigns (HCV, diabetes, and hypertension).</li>
+              <li>Performed minor procedures and maintained patient medical records.</li>
+            </ul>
+          </article>
+          <article class="job reveal">
+            <div class="job-top"><div><h3>Rotating Intern Doctor</h3><div class="job-place">Bab Al Shaaria University Hospital, Al-Azhar University</div></div><div class="job-date">Mar 2022 — Feb 2023</div></div>
+            <ul>
+              <li>Completed 12-month rotations: General Medicine (2 months), General Surgery (2), Obstetrics &amp; Gynecology (2), Pediatrics (2), Emergency Medicine &amp; Anesthesia (2), Orthopedics (1), and Gastroenterology (1).</li>
+              <li>Clerked patients, took medical histories, performed examinations, attended senior-led rounds, assisted residents, and contributed to patient care under supervision.</li>
+              <li>Gained exposure to acute and emergency care, preoperative and postoperative assessment, wound suturing, abscess drainage, ECG interpretation, IV cannulation, blood sampling, fluid therapy, and resuscitation.</li>
+              <li>In Obstetrics &amp; Gynecology, attended clinics, observed obstetric ultrasound, assessed stages of labor, and observed or assisted in vaginal deliveries, cesarean sections, D&amp;C, hysteroscopy, and laparoscopy.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="expertise">
+      <div class="container">
+        <div class="section-kicker">Clinical capabilities</div>
+        <h2>Clinical &amp; procedural skills</h2>
+        <p class="section-intro">A practical range of clinical assessment, obstetric care, and supervised procedural experience.</p>
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <h3>Obstetrics &amp; Gynecology</h3>
+            <div class="skill-list">
+              <span>Antenatal care</span><span>Postnatal care</span><span>High-risk pregnancy follow-up</span>
+              <span>Vaginal examination</span><span>Labor assessment</span><span>Normal vaginal delivery</span>
+              <span>Perineal &amp; episiotomy repair</span><span>Cesarean section under supervision</span>
+              <span>Early pregnancy assessment</span><span>Ectopic pregnancy</span><span>Preeclampsia / Eclampsia</span>
+              <span>Postpartum hemorrhage</span><span>Hyperemesis</span><span>Obstetric ultrasonography</span><span>CTG interpretation</span>
+            </div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Professional &amp; technical skills</h3>
+            <p><strong>Professional:</strong> Clinical decision-making, emergency management, patient counseling, communication, teamwork, critical thinking, time management, medical documentation, and working under pressure.</p>
+            <p style="margin-top:15px"><strong>Computer:</strong> Microsoft Word and Microsoft PowerPoint — Excellent.</p>
+            <p style="margin-top:15px"><strong>Languages:</strong> Arabic — Native; English — Very Good.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="credentials" id="credentials">
+      <div class="container">
+        <div class="section-kicker">Education &amp; development</div>
+        <h2>Training and credentials</h2>
+        <p class="section-intro">Academic qualifications, fellowship training, and continued clinical learning.</p>
+        <div class="credential-grid">
+          <div class="credential-column reveal">
+            <h3>Education &amp; fellowship</h3>
+            <div class="credential"><strong>Egyptian Fellowship in Obstetrics &amp; Gynecology</strong><span>Officially enrolled · Third-Year Trainee · Cairo · Present</span></div>
+            <div class="credential"><strong>MBBCh, Al-Azhar University</strong><span>Dec 2021 · Cairo</span></div>
+            <div class="credential"><strong>Rotating Internship, Bab Al Shaaria University Hospital</strong><span>Mar 2022 — Feb 2023 · Cairo</span></div>
+          </div>
+          <div class="credential-column reveal">
+            <h3>Courses &amp; professional development</h3>
+            <div class="credential"><strong>Basic Life Support (BLS)</strong></div>
+            <div class="credential"><strong>Infection Control · Quality Management · Communication Skills in Healthcare</strong></div>
+            <div class="credential"><strong>Cardiopulmonary Resuscitation (CPR), Al-Azhar University</strong><span>2022</span></div>
+            <div class="credential"><strong>Annual International Conference, Al-Azhar Department of Pathology</strong><span>2018</span></div>
+            <div class="credential"><strong>Placenta Accreta Spectrum · Thyroid Disorders in Pregnancy</strong><span>2025 · 2026</span></div>
+            <div class="credential"><strong>Basic Laparoscopic Skills</strong><span>2026</span></div>
+            <div class="credential"><strong>CTG Interpretation and Assessment of Fetal Wellbeing, Al Suez Medical Complex</strong><span>2026</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div><div class="section-kicker">Contact</div><h2>Get in touch</h2><p>For professional inquiries and further information.</p></div>
+          <div class="contact-links">
+            <a class="contact-link" href="tel:+201094174939"><span class="contact-icon">☎</span> +20 109 417 4939</a>
+            <a class="contact-link" href="mailto:Drmohamedabobakr010@gmail.com"><span class="contact-icon">✉</span> Drmohamedabobakr010@gmail.com</a>
+            <div class="contact-link"><span class="contact-icon">⌖</span> Egypt</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><span>© <span id="year"></span> Dr. Mohamed Ahmed Abobakr Abdelhady</span><span>Obstetrics &amp; Gynecology · Professional Profile</span></div></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+  </script>
+</body>
+</html>
